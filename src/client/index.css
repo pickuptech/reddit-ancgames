@@ -1,1 +1,59 @@
 @import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-chilean-50: #fefae0;
+  --color-chilean-100: #fff7c2;
+
+  --color-mallard-200: #d4e8ae;
+  --color-mallard-400: #9ac556;
+  --color-mallard-600: #5f8729;
+  --color-mallard-700: #4a6823;
+  --color-mallard-800: #3d5321;
+
+  --color-serria-50: #fcf8f0;
+  --color-serria-100: #f8eedc;
+  --color-serria-200: #f0dab8;
+  --color-serria-300: #e7c18a;
+  --color-serria-400: #dda15e;
+  --color-serria-500: #d5863a;
+  --color-serria-600: #c66f30;
+  --color-serria-700: #a55729;
+  --color-serria-800: #844628;
+  --color-serria-900: #6b3b23;
+  --color-serria-950: #391c11;
+
+  --color-bourbon-200: #ecd79b;
+  --color-bourbon-500: #d38a2d;
+  --color-bourbon-700: #9b4e22;
+  --color-bourbon-800: #7f3f21;
+  --color-bourbon-900: #69341e;
+  --color-bourbon-950: #3b1a0d;
+
+  --color-taupe-600: #826a4c;
+  --color-taupe-900: #43352d;
+  --color-taupe-950: #2c211c;
+}
+
+html,
+body {
+  background-color: var(--color-chilean-50);
+  color: var(--color-serria-950);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background-color: var(--color-serria-950);
+    color: var(--color-serria-200);
+  }
+}

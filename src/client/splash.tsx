@@ -1,60 +1,57 @@
 import './index.css';
 
-import { navigateTo } from '@devvit/web/client';
 import { context, requestExpandedMode } from '@devvit/web/client';
-import { StrictMode } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import type { InitResponse } from '../shared/api';
+import { api } from './lib/api';
+
+const puzzleNumberFromPostData = (): number | undefined => {
+  const value = context.postData?.puzzleNumber;
+  return typeof value === 'number' ? value : undefined;
+};
 
 export const Splash = () => {
+  const [data, setData] = useState<InitResponse>();
+
+  useEffect(() => {
+    api
+      .init()
+      .then(setData)
+      .catch((err: unknown) => console.error('Splash init failed', err));
+  }, []);
+
+  const puzzleNumber = data?.puzzleNumber ?? puzzleNumberFromPostData();
+  const best = data?.best ?? null;
+
   return (
-    <div className="flex relative flex-col justify-center items-center min-h-screen gap-4 bg-white dark:bg-gray-900">
-      <img
-        className="object-contain w-1/2 max-w-[250px] mx-auto"
-        src="/snoo.png"
-        alt="Snoo"
-      />
-      <div className="flex flex-col items-center gap-2">
-        <h1 className="text-2xl font-bold text-center text-gray-900 dark:text-white">
-          Hey {context.username ?? 'user'} 👋
-        </h1>
-        <p className="text-base text-center text-gray-600 dark:text-gray-300">
-          Edit{' '}
-          <span className="bg-[#e5ebee] dark:bg-gray-700 px-1 py-0.5 rounded">
-            src/client/splash.tsx
-          </span>{' '}
-          to get started.
+    <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+      <h1 className="text-5xl">
+        Grid{puzzleNumber !== undefined ? ` #${puzzleNumber}` : ''}
+      </h1>
+      <p className="max-w-xs font-light">
+        Draw a path from start to end. The more tiles you connect, the higher
+        your score.
+      </p>
+      {best !== null && (
+        <p className="text-mallard-700 dark:text-mallard-200">
+          Your best: {best}
         </p>
-      </div>
-      <div className="flex items-center justify-center mt-5">
-        <button
-          className="flex items-center justify-center bg-[#d93900] dark:bg-orange-600 text-white w-auto h-10 rounded-full cursor-pointer transition-colors px-4 hover:bg-[#c23300] dark:hover:bg-orange-700"
-          onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}
-        >
-          Tap to Go
-        </button>
-      </div>
-      <footer className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 text-[0.8em] text-gray-600 dark:text-gray-400">
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://developers.reddit.com/docs')}
-        >
-          Docs
-        </button>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://www.reddit.com/r/Devvit')}
-        >
-          r/Devvit
-        </button>
-        <span className="text-gray-300 dark:text-gray-600">|</span>
-        <button
-          className="cursor-pointer hover:text-gray-900 dark:hover:text-white transition-colors"
-          onClick={() => navigateTo('https://discord.com/invite/R7yu2wh9Qz')}
-        >
-          Discord
-        </button>
-      </footer>
+      )}
+      <button
+        type="button"
+        className="h-11 cursor-pointer rounded-full bg-bourbon-800 px-8 text-lg text-serria-50 active:scale-95 dark:bg-bourbon-900 dark:text-bourbon-200"
+        onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}
+      >
+        {best !== null ? 'Beat your score' : 'Play'}
+      </button>
+      {data && (
+        <p className="text-xs font-light">
+          {data.stats.players} {data.stats.players === 1 ? 'player' : 'players'}
+          {data.stats.topScore !== null &&
+            ` · top score ${data.stats.topScore}`}
+        </p>
+      )}
     </div>
   );
 };

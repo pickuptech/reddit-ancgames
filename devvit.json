@@ -1,6 +1,13 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
   "name": "ancgames-grid",
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user"
+    }
+  },
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -20,26 +27,24 @@
   "menu": {
     "items": [
       {
-        "label": "Create a new post",
-        "description": "ancgames-grid",
+        "label": "Post today's Grid puzzle",
+        "description": "Creates today's puzzle post if it doesn't exist yet",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
-      },
-      {
-        "label": "Example form",
-        "description": "Show a simple form",
-        "location": "subreddit",
-        "forUserType": "moderator",
-        "endpoint": "/internal/menu/example-form"
       }
     ]
   },
-  "forms": {
-    "exampleForm": "/internal/form/example-submit"
-  },
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-post": {
+        "endpoint": "/internal/scheduler/daily-post",
+        "cron": "1 4,5 * * *"
+      }
+    }
   },
   "scripts": {
     "dev": "vite build --watch",
