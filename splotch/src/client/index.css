@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --color-killarney-200: #cbe7cb;
+  --color-killarney-500: #4e994f;
+  --color-killarney-700: #336534;
+
+  --color-energy-500: #e4b10e;
+  --color-energy-600: #c4890a;
+
+  --color-thorns-500: #e74c4c;
+  --color-thorns-700: #b22323;
+
+  --color-woodsmoke-50: #f1f9fa;
+  --color-woodsmoke-100: #ddeff0;
+  --color-woodsmoke-200: #bedfe3;
+  --color-woodsmoke-300: #91c7cf;
+  --color-woodsmoke-400: #5da7b3;
+  --color-woodsmoke-500: #428b98;
+  --color-woodsmoke-600: #397281;
+  --color-woodsmoke-700: #345e6a;
+  --color-woodsmoke-800: #314f59;
+  --color-woodsmoke-900: #2c444d;
+  --color-woodsmoke-950: #1b2e36;
+
+  --color-dove-100: #e7e7e7;
+  --color-dove-200: #d1d1d1;
+  --color-dove-300: #b0b0b0;
+  --color-dove-500: #707070;
+  --color-dove-800: #454545;
+  --color-dove-900: #3d3d3d;
+}
+
+html,
+body {
+  background-color: var(--color-woodsmoke-50);
+  color: var(--color-woodsmoke-950);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html,
+  body {
+    background-color: var(--color-woodsmoke-900);
+    color: var(--color-woodsmoke-50);
+  }
+}
